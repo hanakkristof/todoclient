@@ -1,7 +1,7 @@
 import React from 'react'
 //import { todosData } from '../data'
 import { useState } from 'react'
-import { ListGroup, ListGroupItem, Spinner } from 'reactstrap'
+import { Button, ListGroup, ListGroupItem, Spinner } from 'reactstrap'
 import { FaCheck } from "react-icons/fa";
 import { NewTodo } from './NewTodo';
 import { TodoSummary } from './TodoSummary.jsx';
@@ -10,7 +10,7 @@ import { addTodo, deleteTodo, getTodos, haveCompleted, removeEverything } from '
 import { FaC } from 'react-icons/fa6';
 
 
-export const Todo = () => {
+export const Todo = ({setLoggedIn}) => {
   const [todos, setTodos] = useState(null)
   
 
@@ -36,6 +36,7 @@ const handleDeleteAll=async()=> {
  }
   return (
     <div  style={{maxWidth:"600px", padding:"1rem"}}>
+      
       <NewTodo handleAdd={handleAdd}/>
       <ListGroup >
         {!todos && <Spinner/>}
@@ -52,6 +53,9 @@ const handleDeleteAll=async()=> {
           <div>
           {todos && <TodoSummary todos={todos}/>}
           </div>
+          <Button onClick={()=>setLoggedIn(false)} color='alert' style={{position:"fixed", top:"5px", right:"5px",color:"#red"}}>
+                Log out
+            </Button>
     </div>
   )
 }
